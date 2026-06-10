@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Mente Sã - EEFM Antônio Dias Macedo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-ambient: #F4F7F6;
+            --surface-glass: rgba(255, 255, 255, 0.8);
+            --surface-card: #FFFFFF;
+            
+            /* Paleta Fluida de Gradientes */
+            --gradient-primary: linear-gradient(135deg, #0D9488 0%, #059669 100%);
+            --gradient-secondary: linear-gradient(135deg, #4F46E5 0%, #3B82F6 100%);
+            --gradient-accent: linear-gradient(135deg, #EC4899 0%, #8B5CF6 100%);
+            --gradient-dark: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+            --gradient-soft: linear-gradient(180deg, #EDF4F2 0%, #F4F7F6 100%);
+            
+            --text-main: #0F172A;
+            --text-sub: #475569;
+            --text-light: #94A3B8;
+            
+            /* Curvas Orgânicas */
+            --radius-organic-lg: 32px 16px 32px 16px;
+            --radius-organic-md: 24px 12px 24px 12px;
+            --radius-standard: 16px;
+            
+            --transition-fluid: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            --shadow-fluid: 0 20px 40px -15px rgba(15, 23, 42, 0.06);
+            --shadow-hover: 0 35px 60px -20px rgba(13, 148, 136, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            background-color: var(--bg-ambient);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            /* Permite a rolagem natural se necessário, mas previne quebras feias */
+            overflow-x: hidden; 
+        }
+
+        /* Estrutura adaptada para evitar vazamentos mas permitir leitura */
+        .wrapper-bloqueio {
+            width: 100%;
+            position: relative;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            /* Garante que títulos longos quebrem linha em telas pequenas */
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        /* Modal de Encorajamento com Animação Fluida */
+        .welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            padding: 20px;
+        }
+
+        .welcome-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .welcome-modal {
+            background: var(--surface-card);
+            border-radius: var(--radius-organic-md);
+            padding: 35px 24px;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 40px 80px -20px rgba(15, 23, 42, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            text-align: center;
+            transform: scale(0.9) translateY(30px);
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @media (min-width: 768px) {
+            .welcome-modal {
+                border-radius: var(--radius-organic-lg);
+                padding: 50px 40px;
+            }
+        }
+
+        .welcome-modal h2 {
+            font-size: 1.8rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .welcome-modal h2 { font-size: 2.2rem; }
+        }
+
+        .welcome-phrase {
+            font-size: 1.05rem;
+            color: var(--text-sub);
+            line-height: 1.6;
+            margin-bottom: 35px;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .welcome-buttons-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-help-link {
+            background: var(--gradient-secondary);
+            color: white;
+            text-decoration: none;
+            padding: 16px 24px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4);
+            transition: var(--transition-fluid);
+            width: 100%;
+            max-width: 350px;
+            display: inline-block;
+        }
+
+        .btn-help-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px rgba(79, 70, 229, 0.6);
+        }
+
+        .btn-close-modal {
+            background: transparent;
+            color: var(--text-light);
+            border: none;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: 10px 20px;
+            transition: var(--transition-fluid);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-close-modal:hover {
+            color: var(--text-main);
+        }
+
+        /* Header Assíncrono e Responsivo */
+        header {
+            background: var(--surface-glass);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.04);
+            transition: var(--transition-fluid);
+        }
+        
+        .header-grid {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            gap: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .header-grid {
+                flex-direction: row;
+                padding: 24px 0;
+                gap: 0;
+            }
+        }
+
+        .brand-logo {
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            .brand-logo { text-align: left; }
+        }
+
+        .brand-logo h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-logo p {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        @media (min-width: 768px) {
+            nav ul { gap: 32px; }
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-sub);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition-fluid);
+        }
+
+        nav a:hover {
+            color: #0D9488;
+        }
+
+        /* Hero Fluid Layout */
+        .hero-bento {
+            background: var(--gradient-soft);
+            border-radius: var(--radius-organic-md);
+            padding: 30px 20px;
+            margin: 24px 0;
+            border: 1px solid rgba(13, 148, 136, 0.08);
+            position: relative;
+            box-shadow: var(--shadow-fluid);
+        }
+
+        @media (min-width: 768px) {
+            .hero-bento {
+                border-radius: var(--radius-organic-lg);
+                padding: 60px 40px;
+                margin: 40px 0;
+            }
+        }
+
+        .hero-bento h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1E293B;
+            margin-bottom: 16px;
+        }
+        @media (min-width: 768px) {
+            .hero-bento h1 { font-size: 3.2rem; }
+        }
+
+        .hero-bento h3 {
+            color: #0D9488;
+            font-size: 1.1rem;
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+        @media (min-width: 768px) {
+            .hero-bento h3 { font-size: 1.35rem; }
+        }
+
+        .hero-bento p {
+            color: var(--text-sub);
+            font-size: 1rem;
+            max-width: 800px;
+            line-height: 1.7;
+        }
+        @media (min-width: 768px) {
+            .hero-bento p { font-size: 1.15rem; }
+        }
+
+        .hero-credits {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(15, 23, 42, 0.06);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            font-size: 0.9rem;
+        }
+
+        .credit-block strong {
+            color: var(--text-main);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Intro Cards Assimétricos */
+        .intro-dynamic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        @media (min-width: 768px) {
+            .intro-dynamic-grid {
+                gap: 30px;
+                margin-bottom: 60px;
+            }
+        }
+
+        .dynamic-box {
+            background: var(--surface-card);
+            padding: 24px;
+            border-radius: var(--radius-organic-md);
+            box-shadow: var(--shadow-fluid);
+            border: 1px solid rgba(15, 23, 42, 0.02);
+            transition: var(--transition-fluid);
+            overflow-wrap: break-word;
+        }
+
+        @media (min-width: 768px) {
+            .dynamic-box { padding: 40px; }
+        }
+
+        .dynamic-box:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .dynamic-box.accent-style {
+            background: var(--gradient-dark);
+            color: white;
+        }
+
+        .dynamic-box.accent-style h3 {
+            color: #2DD4BF;
+        }
+
+        .dynamic-box.accent-style p {
+            color: #94A3B8;
+        }
+
+        .dynamic-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .dynamic-box p {
+            color: var(--text-sub);
+            line-height: 1.6;
+        }
+
+        /* Seção de Busca e Filtro Intelectual */
+        .search-wrapper {
+            margin: 40px 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .search-input-field {
+            width: 100%;
+            max-width: 500px;
+            padding: 16px 24px;
+            border-radius: 100px;
+            border: 2px solid rgba(13, 148, 136, 0.15);
+            background: var(--surface-card);
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-main);
+            outline: none;
+            transition: var(--transition-fluid);
+            box-shadow: var(--shadow-fluid);
+        }
+
+        .search-input-field:focus {
+            border-color: #0D9488;
+            box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.1);
+        }
+
+        /* Grid de Cards */
+        .cards-fluid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        @media (min-width: 768px) {
+            .cards-fluid-layout {
+                gap: 30px;
+                margin-bottom: 60px;
+            }
+        }
+
+        .fluid-card {
+            background: var(--gradient-dark);
+            border-radius: var(--radius-organic-md);
+            padding: 24px;
+            box-shadow: var(--shadow-fluid);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition-fluid);
+            overflow-wrap: break-word;
+        }
+
+        @media (min-width: 768px) {
+            .fluid-card { padding: 35px; }
+        }
+
+        .fluid-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(45, 212, 191, 0.3);
+        }
+
+        .card-meta-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #2DD4BF;
+            margin-bottom: 16px;
+        }
+
+        .fluid-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #FFFFFF;
+        }
+
+        .fluid-card p {
+            color: #94A3B8;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        /* Botões Fluidos */
+        .btn-fluid {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 100px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition-fluid);
+            text-align: center;
+            width: fit-content;
+            max-width: 100%;
+        }
+
+        .btn-fluid:hover {
+            opacity: 0.95;
+            transform: scale(1.03);
+        }
+
+        /* Curiosidades Premium Grid */
+        .curio-bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin: 30px 0 50px;
+        }
+
+        .curio-glass-card {
+            background: var(--surface-card);
+            border: 1px solid rgba(15, 23, 42, 0.04);
+            border-radius: var(--radius-standard);
+            padding: 24px;
+            box-shadow: var(--shadow-fluid);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition-fluid);
+            overflow-wrap: break-word;
+        }
+
+        .badge-pill {
+            padding: 6px 14px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 30px;
+            width: fit-content;
+            margin-bottom: 20px;
+        }
+        .bp-1 { background: #ECEFFE; color: #4F46E5; }
+        .bp-2 { background: #FFF7ED; color: #C2410C; }
+        .bp-3 { background: #E6F4EA; color: #137333; }
+
+        /* Painel Interno Avançado com Sistema de Abas Interativas */
+        .interactive-panel {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        @media (min-width: 992px) {
+            .interactive-panel {
+                grid-template-columns: 2.5fr 1fr;
+                gap: 40px;
+            }
+        }
+
+        .panel-main-card {
+            background: var(--surface-card);
+            border-radius: var(--radius-organic-md);
+            padding: 24px;
+            box-shadow: var(--shadow-fluid);
+            border: 1px solid rgba(15, 23, 42, 0.02);
+            overflow-wrap: break-word;
+        }
+
+        @media (min-width: 768px) {
+            .panel-main-card {
+                border-radius: var(--radius-organic-lg);
+                padding: 45px;
+            }
+        }
+
+        .tabs-nav-container {
+            display: flex;
+            gap: 8px;
+            margin: 20px 0;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 12px;
+            /* Permite arrastar para o lado nas abas sem quebrar o layout */
+            overflow-x: auto; 
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-trigger {
+            background: none;
+            border: none;
+            padding: 10px 16px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition-fluid);
+            position: relative;
+            flex-shrink: 0; /* Impede os botões de esmagarem */
+        }
+
+        .tab-trigger.active {
+            color: #0D9488;
+        }
+
+        .tab-trigger.active::after {
+            content: '';
+            position: absolute;
+            bottom: -14px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+        }
+
+        .tab-content-pane {
+            display: none;
+            line-height: 1.7;
+            color: var(--text-sub);
+            font-size: 1rem;
+            text-align: justify;
+            animation: fadeInPane 0.4s ease-out forwards;
+        }
+
+        .tab-content-pane.active {
+            display: block;
+        }
+
+        @keyframes fadeInPane {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Seção de Pesquisa Local / Gráficos */
+        .research-bento {
+            background: var(--surface-card);
+            border-radius: var(--radius-organic-md);
+            padding: 24px;
+            margin: 40px 0;
+            box-shadow: var(--shadow-fluid);
+            border: 1px solid rgba(15, 23, 42, 0.02);
+        }
+
+        @media (min-width: 768px) {
+            .research-bento {
+                border-radius: var(--radius-organic-lg);
+                padding: 45px;
+                margin: 60px 0;
+            }
+        }
+
+        .research-flex {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 992px) {
+            .research-flex {
+                flex-direction: row;
+                align-items: center;
+                gap: 40px;
+            }
+            .research-flex > div {
+                flex: 1;
+            }
+        }
+
+        .chart-fluid-box {
+            background: var(--gradient-soft);
+            padding: 20px;
+            border-radius: var(--radius-organic-md);
+            border: 1px solid #E2E8F0;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .chart-fluid-box { padding: 35px; }
+        }
+
+        .fluid-bar-row {
+            margin-bottom: 20px;
+        }
+
+        .fluid-bar-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .fluid-bar-bg {
+            background: #E2E8F0;
+            height: 12px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .fluid-bar-fill {
+            background: var(--gradient-primary);
+            height: 100%;
+            border-radius: 20px;
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Elementos Laterais Modificados */
+        .panel-side-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .pill-box-dark {
+            background: var(--gradient-dark);
+            color: white;
+            padding: 24px;
+            border-radius: var(--radius-organic-md);
+            overflow-wrap: break-word;
+        }
+
+        @media (min-width: 768px) {
+            .pill-box-dark { padding: 35px; }
+        }
+
+        .pill-box-dark h4 {
+            color: #2DD4BF;
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+        }
+
+        /* Pages System */
+        .page-layer { display: none; }
+        .page-layer.active { display: block; animation: layerFade 0.6s ease-out forwards; }
+        @keyframes layerFade { from { opacity: 0; transform: scale(0.99); } to { opacity: 1; transform: scale(1); } }
+
+        /* Rodapé Avançado */
+        footer {
+            background: var(--gradient-dark);
+            color: #94A3B8;
+            padding: 40px 0;
+            border-top: 6px solid #0D9488;
+        }
+
+        @media (min-width: 768px) {
+            footer { padding: 80px 0 40px; }
+        }
+
+        .footer-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #334155;
+        }
+
+        @media (min-width: 768px) {
+            .footer-columns {
+                gap: 50px;
+                padding-bottom: 40px;
+            }
+        }
+
+        .footer-columns h4 {
+            color: white;
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+
+        .footer-columns ul {
+            list-style: none;
+        }
+
+        .footer-columns ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-columns a {
+            color: #94A3B8;
+            text-decoration: none;
+            transition: var(--transition-fluid);
+        }
+
+        .footer-columns a:hover {
+            color: #2DD4BF;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            padding-top: 30px;
+            font-size: 0.8rem;
+            color: #64748B;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="welcomeOverlay" class="welcome-overlay">
+        <div class="welcome-modal">
+            <h2>Que bom que você está aqui!</h2>
+            <p id="welcomePhrase" class="welcome-phrase"></p>
+            <div class="welcome-buttons-group">
+                <a href="https://www.cvv.org.br/" target="_blank" class="btn-help-link">Precisa conversar? Ligue CVV 188</a>
+                <button class="btn-close-modal" onclick="closeWelcomeModal()">Entrar no Portal</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="wrapper-bloqueio">
+        
+        <header>
+            <div class="container header-grid">
+                <a href="#" class="brand-logo" style="text-decoration: none;" onclick="navigateHome()">
+                    <h2>Portal Mente Sã</h2>
+                    <p>EEFM Antônio Dias Macedo</p>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="navigateHome()">Início</a></li>
+                        <li><a href="#direitos-ancora" onclick="navigateHome()">Direitos</a></li>
+                        <li><a href="#mapeamento-ancora" onclick="navigateHome()">Mapeamento</a></li>
+                        <li><a href="#dados-ancora" onclick="navigateHome()">Estatísticas</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main class="container">
+            
+            <div id="layer-home" class="page-layer active">
+                
+                <section class="hero-bento">
+                    <h1>Feira de Ciências, Arts e Cultura</h1>
+                    <h3>Tema Geral: Cidadania e Convivência Democrática</h3>
+                    <p>Subtema: Saúde Mental e Cidadania. Uma investigação empírica profunda mapeando os fatores biopsicossociais reguladores do bem-estar dentro do ecossistema escolar e comunitário contemporâneo.</p>
+                    
+                    <div class="hero-credits">
+                        <div class="credit-block">
+                            <strong>Corpo Docente Orientador</strong>
+                            Dayana Saraiva e Ana Luiza
+                        </div>
+                        <div class="credit-block">
+                            <strong>Pesquisadores Coautores</strong>
+                            Adrian de Sales, Francesca Lirian, Penélope Noronha e Gustavo Conceição (2º Ano A - Manhã)
+                        </div>
+                    </div>
+                </section>
+
+                <section class="intro-dynamic-grid">
+                    <div class="dynamic-box">
+                        <h3>Saúde Mental</h3>
+                        <p>Representa um estado de equilíbrio dinâmico e bem-estar holístico. Compreende a aptidão inerente do indivíduo em potencializar suas capacidades cognitivas e intelectuais, administrar estressores psicossociais diários, desempenhar atividades laborais ou acadêmicas com fluidez e somar de forma proativa na engrenagem social.</p>
+                    </div>
+                    <div class="dynamic-box accent-style">
+                        <h3>Transtorno Mental</h3>
+                        <p>Configura-se por desregulações clinicamente mensuráveis e persistententes nos eixos psicológicos, biológicos ou comportamentais do indivíduo. É fundamental reconhecer que a presença de um quadro clínico não anula os direitos civis e a busca constante por dignidade e reinserção social ativa.</p>
+                    </div>
+                </section>
+
+                <span id="direitos-ancora"></span>
+                <h2 style="font-size: 1.8rem; margin-top: 40px;">Cidadania, Direitos e Consciência Coletiva</h2>
+                <p style="color: var(--text-sub); margin-bottom: 20px;">Marcos civis, garantias de amparo legal e dinâmicas globais de saúde mental e governança.</p>
+
+                <section class="curio-bento-grid">
+                    <div class="curio-glass-card">
+                        <div>
+                            <div class="badge-pill bp-1">Nacional</div>
+                            <h3>Janeiro Branco: Psicoeducação</h3>
+                            <p>Campanha civil focada na conscientização coletiva que utiliza a simbologia do primeiro mês do ano para impulsionar reflexões estruturais sobre as narrativas existenciais e quebrar preconceitos históricos associados ao amparo psiquiátrico.</p>
+                        </div>
+                    </div>
+                    <div class="curio-glass-card">
+                        <div>
+                            <div class="badge-pill bp-1">Rede de Apoio</div>
+                            <h3>10 de Setembro: Prevenção</h3>
+                            <p>Dia Mundial de Prevenção ao Suicídio. O Setembro Amarelo atua mapeando redes comunitárias gratuitas de segurança e suporte emocional contínuo, salvaguardando vidas por meio da escuta ativa não punitiva, como o canal do CVV 188.</p>
+                        </div>
+                    </div>
+                    <div class="curio-glass-card">
+                        <div>
+                            <div class="badge-pill bp-1">Aliança Global</div>
+                            <h3>10 de Outubro: Equidade</h3>
+                            <p>Dia Mundial da Saúde Mental instituído pela Federação Mundial para a Saúde Mental. Concentra discussões globais sobre orçamentos públicos em saúde e combate direto à discriminação institucionalizada de pacientes.</p>
+                        </div>
+                    </div>
+                    <div class="curio-glass-card">
+                        <div>
+                            <div class="badge-pill bp-2">Legislação</div>
+                            <h3>Lei nº 10.216/01: Humanização</h3>
+                            <p>A Lei de Reforma Psiquiátrica redirecionou o modelo assistencial em saúde mental no Brasil, proibindo internações compulsórias de perfil manicomial e resguardando o direito inviolável à cidadania e tratamento em meio comunitário.</p>
+                        </div>
+                    </div>
+                    <div class="curio-glass-card">
+                        <div>
+                            <div class="badge-pill bp-3">Macroeconomia</div>
+                            <h3>Impacto Clínico Global</h3>
+                            <p>Dados macroeconômicos provam que depressão e ansiedade custam anualmente cerca de 1 trilhão de dólares à economia global em perda de produtividade. Todavia, cada dólar investido em terapia gera o retorno de 4 dólares em restabelecimento cívico.</p>
+                        </div>
+                    </div>
+                    <div class="curio-glass-card">
+                        <div>
+                            <div class="badge-pill bp-3">Neurociência</div>
+                            <h3>O Paradigma Divergente</h3>
+                            <p>Espectros funcionais como o TEA e o TDAH passam a ser compreendidos não sob a ótica de falha orgânica, mas como variações de fiação neuronal humana, compelindo as instituições de ensino a adaptarem seus métodos de inserção.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <span id="mapeamento-ancora"></span>
+                <div class="search-wrapper">
+                    <h2 style="font-size: 1.8rem;">Catálogo e Mapeamento de Transtornos</h2>
+                    <p style="color: var(--text-sub);">Utilize a barra de pesquisa interativa para filtrar os transtornos estudados pela equipe.</p>
+                    <input type="text" id="searchBar" class="search-input-field" placeholder="Digite para filtrar os quadros..." onkeyup="filterDisorders()">
+                </div>
+
+                <section class="cards-fluid-layout" id="disordersGrid"></section>
+
+                <span id="dados-ancora"></span>
+                <section class="research-bento">
+                    <div class="research-flex">
+                        <div>
+                            <h2 style="font-size: 1.8rem; margin-bottom: 16px;">Dados Coletados no Estudo Local</h2>
+                            <p style="color: var(--text-sub); line-height: 1.6; margin-bottom: 20px;">Levantamento estatístico amostral realizado diretamente com a comunidade estudantil da <strong>EEFM Antônio Dias Macedo</strong>, avaliando a prevalência de queixas emocionais e fatores estressores no dia a dia acadêmico.</p>
+                            
+                            <h3 style="font-size: 1.2rem; color: #0D9488; margin-top: 30px; margin-bottom: 10px;">Análise de Faixa Etária e Prevalência (OMS)</h3>
+                            <p style="font-size: 0.95rem; color: var(--text-sub); margin-bottom: 12px;">• De acordo com dados globais da Organização Mundial da Saúde, a idade média de manifestação da ansiedade social consolidada estabiliza-se aos 13 anos.</p>
+                            <p style="font-size: 0.95rem; color: var(--text-sub); margin-bottom: 12px;">• Grande parte dos desequilíbrios psíquicos iniciais eclodem durante os primeiros 25 anos de vida, sendo a adolescência o período crítico devido ao amadureamento cerebral acelerado.</p>
+                            <p style="font-size: 1rem; color: var(--text-main); font-weight: 700; margin-top: 20px; line-height: 1.5;">Considerações Finais do Grupo: A exposição crônica sem moderação às mídias digitais atua como um catalisador de vulnerabilidade para a comunidade jovem escolar.</p>
+                        </div>
+                        <div>
+                            <div class="chart-fluid-box">
+                                <h4 style="margin-bottom: 25px; font-size: 1.1rem; font-weight: 700;">Queixas e Sintomas Incidentes Encontrados (%)</h4>
+                                
+                                <div class="fluid-bar-row">
+                                    <div class="fluid-bar-meta"><span>Ansiedade</span><span>41.7%</span></div>
+                                    <div class="fluid-bar-bg"><div class="fluid-bar-fill" data-width="41.7%"></div></div>
+                                </div>
+                                <div class="fluid-bar-row">
+                                    <div class="fluid-bar-meta"><span>Bipolaridade</span><span>13.9%</span></div>
+                                    <div class="fluid-bar-bg"><div class="fluid-bar-fill" data-width="13.9%"></div></div>
+                                </div>
+                                <div class="fluid-bar-row">
+                                    <div class="fluid-bar-meta"><span>Fobia Social</span><span>12.5%</span></div>
+                                    <div class="fluid-bar-bg"><div class="fluid-bar-fill" data-width="12.5%"></div></div>
+                                </div>
+                                <div class="fluid-bar-row">
+                                    <div class="fluid-bar-meta"><span>Déficit de Atenção</span><span>12.5%</span></div>
+                                    <div class="fluid-bar-bg"><div class="fluid-bar-fill" data-width="12.5%"></div></div>
+                                </div>
+                                <div class="fluid-bar-row">
+                                    <div class="fluid-bar-meta"><span>Depressão</span><span>9.7%</span></div>
+                                    <div class="fluid-bar-bg"><div class="fluid-bar-fill" data-width="9.7%"></div></div>
+                                </div>
+                                <div class="fluid-bar-row">
+                                    <div class="fluid-bar-meta"><span>Estresse Pós-Traumático</span><span>9.7%</span></div>
+                                    <div class="fluid-bar-bg"><div class="fluid-bar-fill" data-width="9.7%"></div></div>
+                                </div>
+                                <div class="fluid-bar-row">
+                                    <div class="fluid-bar-meta"><span>Transtornos Alimentares</span><span>5.6%</span></div>
+                                    <div class="fluid-bar-bg"><div class="fluid-bar-fill" data-width="5.6%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div id="layer-internal" class="page-layer">
+                <button class="btn-fluid" style="background: var(--gradient-dark); margin: 20px 0;" onclick="navigateHome()">Voltar ao Menu Principal</button>
+                
+                <div class="interactive-panel">
+                    <div class="panel-main-card">
+                        <h2 id="int-title" style="font-size: 2rem; margin-bottom: 15px; color: var(--text-main);"></h2>
+                        <p id="int-desc" style="color: var(--text-sub); font-size: 1.05rem; line-height: 1.7; margin-bottom: 30px;"></p>
+                        
+                        <div class="tabs-nav-container">
+                            <button class="tab-trigger active" onclick="switchTab(event, 'tab-sintomas')">Sinais e Sintomas</button>
+                            <button class="tab-trigger" onclick="switchTab(event, 'tab-alimentacao')">Pesquisa Alimentar</button>
+                            <button class="tab-trigger" onclick="switchTab(event, 'tab-exercicios')">Exercícios Físicos</button>
+                            <button class="tab-trigger" onclick="switchTab(event, 'tab-habitos')">Hábitos de Prevenção</button>
+                        </div>
+
+                        <div id="tab-sintomas" class="tab-content-pane active">
+                            <h3 style="margin-bottom: 15px; color: var(--text-main);">Manifestações Clínicas</h3>
+                            <ul id="int-sintomas-list" style="padding-left: 20px; color: var(--text-sub);"></ul>
+                        </div>
+
+                        <div id="tab-alimentacao" class="tab-content-pane">
+                            <h3 style="margin-bottom: 15px; color: var(--text-main);">Intervenção Nutricional e Neurobiológica Avançada</h3>
+                            <p id="int-alimentacao-text"></p>
+                        </div>
+
+                        <div id="tab-exercicios" class="tab-content-pane">
+                            <h3 style="margin-bottom: 15px; color: var(--text-main);">Mecanismos Fisiológicos da Atividade Física</h3>
+                            <p id="int-exercicios-text"></p>
+                        </div>
+
+                        <div id="tab-habitos" class="tab-content-pane">
+                            <h3 style="margin-bottom: 15px; color: var(--text-main);">Rotinas Estruturais Baseadas em Evidências</h3>
+                            <p id="int-habitos-text"></p>
+                        </div>
+                    </div>
+
+                    <div class="panel-side-wrapper">
+                        <div class="pill-box-dark">
+                            <h4>Diretrizes Terapêuticas</h4>
+                            <p id="int-tratamento-text" style="font-size: 0.95rem; line-height: 1.6; color: #CBD5E1;"></p>
+                        </div>
+                        <div class="pill-box-dark" style="background: #E0F2FE; color: #0369A1;">
+                            <h4 style="color: #0369A1;">Isenção de Estigma</h4>
+                            <p style="font-size: 0.95rem; line-height: 1.6;">O adoecimento psíquico constitui uma complexidade neurobiológica e social. Não representa traço de debilidade moral ou ausência de foco pessoal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <footer>
+            <div class="container footer-columns">
+                <div>
+                    <h4>EEFM Antônio Dias Macedo</h4>
+                    <p style="font-size: 0.9rem; line-height: 1.6;">Portal de Divulgação Científica estruturado para a Feira de Ciências, Artes e Cultura.</p>
+                    <p style="font-size: 0.8rem; color: #64748B; margin-top: 15px;">Rua Pedro Dantas, 340 - Fortaleza, Ceará</p>
+                </div>
+                <div>
+                    <h4>Bases Científicas</h4>
+                    <ul>
+                        <li><a href="https://www.tuasaude.com/transtornos-mentais/" target="_blank">Portal Tua Saúde</a></li>
+                        <li><a href="https://www.einstein.br/n/vida-saudavel/o-que-e-saude-mental" target="_blank">Hospital Albert Einstein</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Seções Rápidas</h4>
+                    <ul>
+                        <li><a href="#" onclick="navigateHome()">Direitos Civis</a></li>
+                        <li><a href="#" onclick="navigateHome()">Mapeamento Geral</a></li>
+                        <li><a href="#" onclick="navigateHome()">Dados Analíticos</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2026 Portal de Conscientização em Saúde Mental. Desenvolvido de forma autônoma pela comunidade discente da EEFM Antônio Dias Macedo.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // Banco de dados de frases de encorajamento
+        const phrases = [
+            "Você não precisa carregar o mundo inteiro nas suas costas. Está tudo bem dar um passo de cada vez.",
+            "Cuidar da sua mente é um ato de coragem e cidadania. Sua história e bem-estar importam muito.",
+            "Nenhum sentimento ou tempestade dura para sempre. Dias melhores e mais leves estão sendo construídos.",
+            "Pedir ajuda não é sinal de fraqueza, mas sim a prova mais explícita de que você escolheu ser forte.",
+            "Sua existência faz a diferença no ecossistema e na nossa comunidade escolar. Respire fundo, você não está sozinho.",
+            "As curvas da vida podem ser difíceis, mas elas também revelam a sua imensa capacidade de recomeçar."
+        ];
+
+        const dataset = {
+            tag: {
+                title: "Transtorno de Ansiedade Generalizada (TAG)",
+                short: "Estado de preocupação crônica, persistente e desproporcional diante de eventos cotidianos.",
+                desc: "A ansiedade generalizada caracteriza-se por um estado de vigilância e angústia constante, afetando drasticamente o desempenho acadêmico em virtude do bombardeio de estímulos externos.",
+                sintomas: ["Inquietação constante e incapacidade de relaxamento", "Fadiga física inexplicável mesmo após períodos de repouso", "Dificuldades severas de fixação e concentração mental", "Irritabilidade acentuada induzida por estressores menores", "Tensão neuromuscular crônica e dores cervicais", "Insônia de indução ou sono fragmentado de má qualidade"],
+                tratamento: "Acompanhamento psicoterápico focado na Terapia Cognitivo-Comportamental (TCC) aliado, se necessário, a moduladores farmacológicos sob supervisão médica estrita.",
+                alimentação: "A intervenção nutricional no TAG exige a eliminação rigorosa de metilxantinas, compostos estimulantes encontrados no café, chás pretos, mates, refrigerantes energéticos e termogênicos, que mimetizam e amplificam a resposta adrenérgica no organismo. Paralelamente, preconiza-se o aporte denso de L-triptofano (aminoácido precursor direto da serotonina presente na aveia, bananas, ovos e sementes de abóbora) associado a carboidratos complexos de baixo índice glicêmico para facilitar sua passagem pela barreira hematoencefálica. O magnésio e o zinco devem ser suplementados ou obtidos via vegetais folhosos escuros e oleaginosas, pois atuam como cofatores essenciais na modulação dos receptores NMDA e no controle adaptativo do eixo hipotálamo-pituitária-adrenal (HPA), reduzindo a hiperexcitabilidade cortical e o estresse ocorrido no nível celular.",
+                exercicios: "Recomenda-se a prescrição de exercícios aeróbicos contínuos de intensidade moderada (como corrida leve, ciclismo estável ou natação), praticados por 30 a 45 minutos com frequência de 3 a 5 vezes por semana. Essa modalidade estimula a secreção controlada de endorfinas, endocanabinoides e o fator neurotrófico derivado do cérebro (BDNF), que repara conexões sinápticas. Fisiologicamente, o treinamento aeróbico reprograma o sistema nervoso autônomo, aumentando o tônus vagal e reduzindo a hiperatividade do sistema simpático de repouso, o que atenua os sintomas físicos sistêmicos da ansiedade como a taquicardia espontânea e a hiperventilação.",
+                habitos: "Determinação de horários fixos para repouso noturno e imposição de barreiras e limites no uso de smartphones antes de dormir."
+            },
+            bipolaridade: {
+                title: "Transtorno Bipolar",
+                short: "Instabilidade cíclica do humor alternando entre episódios de mania e depressão profunda.",
+                desc: "Condição crônica neurobiológica caracterizada por viradas drásticas de energia, disposição e humor, operando muito além das oscilações emocionais cotidianas normais.",
+                sintomas: ["Euforia desmedida, expansividade ou extrema irritação", "Logorreia extrema com aceleração do fluxo do pensamento", "Redução drástica da necessidade de sono sem fadiga aparente", "Tristeza profunda prolongada e perda de iniciativa", "Ideações severas de incapacidade e autodesvalorização", "Engajamento impulsivo em atividades de alto risco financeiro ou pessoal"],
+                tratamento: "Uso contínuo de fármacos estabilizadores do humor (como o carbonato de lítio) associado ao monitoramento psiquiátrico regular.",
+                alimentação: "O planejamento dietético foca na redução do estresse oxidativo e da neuroinflamação crônica, fatores intimamente ligados às oscilações de humor. É vital a ingestão maciça de ácidos graxos poli-insaturados Ômega-3, especificamente o EPA e o DHA (encontrados em peixes de águas frias, linhaça e chia), que otimizam a fluidez da membrana neuronal e modulam as cascas de sinalização intracelular de forma análoga a alguns estabilizadores de humor. Deve-se adotar um padrão alimentar estritamente anti-inflamatório, rico em polifenóis e antioxidantes, evitando flutuações drásticas de insulina decorrentes do consumo de açúcares simples, as quais sabotam a homeostase energética mitocondrial no tecido cerebral.",
+                exercicios: "A atividade física deve ser adaptada rigorosamente à fase clínica do paciente. Nas fases de depressão, priorizam-se treinos de força e resistência muscular contra resistência (musculação estruturada) para reativar os circuitos de recompensa dopaminérgicos de maneira gradual. Já nas fases de hipomania ou mania, os exercícios devem focar em atividades estruturadas e de ritmo cadenciado, como natação de longa distância ou ciclismo em circuitos fechados, evitando ambientes competitivos ou excessivamente barulhentos que possam hiperestimular o sistema sensorial e exacerbar a agitação psicomotora.",
+                habitos: "Manutenção rigorosa de diários de humor e vigilância permanente sobre os ritmos biológicos circadianos (sono/vigília)."
+            },
+            fobia: {
+                title: "Fobia Social (Ansiedade Social)",
+                short: "Medo acentuado e fóbico de situações interativas ou cenários de avaliação social.",
+                desc: "Medo prescritivo de ser julgado, humilhado ou rejeitado em ambientes interativos cotidianos, gerando isolamento severo e impedindo a progressão acadêmica e profissional.",
+                sintomas: ["Sudorese localizada, tremores nas mãos e rubor facial", "Crises agudas de taquicardia prévias a eventos sociais", "Tonturas, náuseas e episódios de desconforto gastrointestinal", "Evitação sistemática de apresentações orais ou trabalhos em grupo", "Sensação de bloqueio cognitivo completo sob pressão interativa", "Autoavaliação pós-evento de caráter rigidamente punitivo"],
+                tratamento: "Sessões estruturadas de psicoterapia focada em exposição social gradual e reestruturação de crenças desadaptativas.",
+                alimentação: "Indica-se o suporte nutricional voltado para a otimização dos neurotransmissores inibitórios, com ênfase no sistema GABAérgico. O consumo de micronutrientes do complexo B (especialmente B6, B9 e B12 encontrados em ovos, leguminosas e carnes magras) é fundamental, pois atuam como coenzimas na síntese de neurotransmissores que acalmam a hiperatividade da amígdala cerebral. Incluir alimentos funcionais com propriedades fitoterápicas validadas, como os extratos padronizados de Passiflora incarnata e Melissa officinalis incorporados à rotina, ajuda a atenuar as respostas somáticas de ansiedade prévia às interações sociais cotidianas.",
+                exercicios: "As práticas ideais são aquelas que promovem a propriocepção, o controle absoluto do tônus muscular e o domínio da mecânica respiratória, a exemplo do Hatha Yoga e do Pilates Clínico. Esses exercícios treinam o córtex pré-frontal a manter o controle inibitório sobre o sistema nervoso autônomo. O foco interno exigido pelas posturas atua desviando os canais de atenção focados na autovigilância externa e no medo do julgamento, auxiliando o indivíduo a estabelecer um ancoramento corporal seguro durante episódios de exposição social simulada ou real.",
+                habitos: "Fracionamento de desafios sociais complexos em etapas de exposição pequenas e controladas, aliadas a pausas de descompressão."
+            },
+            toc: {
+                title: "Transtorno Obsessivo-Compulsivo (TOC)",
+                short: "Ciclo de ideações intrusivas (obsessões) mitigadas temporariamente por rituais (compulsões).",
+                desc: "Distúrbio marcado por pensamentos invasivos e aterrorizantes que compelem o indivíduo a realizar rituais repetitivos exaustivos para tentar aplacar a ansiedade.",
+                sintomas: ["Preocupação fóbica irracional com contaminação e germes", "Necessidade rígida de simetria, ordenação e alinhamento", "Rituais severos de checagem de portas, gás e tomadas", "Contagens mentais arbitrárias e repetição de palavras em silêncio", "Medo intrusivo de causar danos involuntários a terceiros", "Perda drástica de tempo diário na execução de atos compulsivos"],
+                tratamento: "Abordagem com Exposição e Prevenção de Respostas (EPR) em psicoterapia combinada a moduladores serotoninérgicos.",
+                alimentação: "O manejo nutricional foca no suporte rigoroso às vias serotoninérgicas no córtex orbitofrontal. Deve-se garantir uma ingestão balanceada de triptofano associada a carboidratos complexos inteiros que facilitam o influxo desse aminoácido através da barreira hematoencefálica. Estudos clínicos apontam que a manutenção de níveis séricos ótimos de ferro e zinco desempenha papel protetor, visto que esses minerais são cofatores na síntese de monoaminas e na regulação glutamatérgica basal, cuja desregulação está associada à manifestação dos comportamentos repetitivos e compulsões.",
+                exercicios: "Recomendam-se exercícios de alta intensidade que exijam demandas cognitivas imediatas e tomadas de decisão rápidas, como tênis, squash, artes marciais com regras complexas ou treinos de agilidade funcional em circuito. A necessidade de foco instantâneo e coordenação psicomotora precisa satura as redes neurais de atenção, promovendo uma inibição competitiva temporária dos pensamentos obsessivos e intrusivos. O gasto energético acentuado também atua na redução da ansiedade motora subjacente associada à necessidade de execução dos rituais compulsivos.",
+                habitos: "Atraso consciente na execução de rituais com o apoio do terapeuta e desenvolvimento de tolerância ao desconforto psicológico."
+            },
+            tept: {
+                title: "Estresse Pós-Traumático (TEPT)",
+                short: "Disfunção de estresse crônico desencadeada após vivenciar eventos traumáticos severos.",
+                desc: "Disfunção na qual o sistema nervoso falha em processar e arquivar memórias de eventos traumáticos passados, mantendo o corpo em estado eterno de alerta de sobrevivência.",
+                sintomas: ["Flashbacks vívidos e intrusivos com sensação de retorno ao trauma", "Pesadelos repetitivos e assustadores sobre o acontecimento", "Evitação deliberada de locais, sons ou pessoas associadas ao evento", "Estado crônico de hipervigilância e sobressalto exagerado", "Explosões repentinas de raiva ou reatividade emocional desmedida", "Distanciamento afetivo e sensação de anestesia emocional"],
+                tratamento: "Terapias de reprocessamento psicológico como o EMDR, integradas a intervenções de estabilização do ciclo biológico.",
+                alimentação: "Diante dos níveis cronicamente elevados de cortisol e adrenalina que lesionam as estruturas hipocampais, a alimentação deve priorizar compostos neuroprotetores potentes. É fundamental uma dieta rica em fitonutrientes e polifenóis encontrados em frutas vermelhas, vegetais crucíferos e na cúrcuma longa (associada à piperina para máxima absorção), que atuam combatendo o estresse oxidativo celular. O fortalecimento da microbiota intestinal através de alimentos fermentados simbióticos (kefir, iogurtes naturais) é crucial para levantar o eixo intestino-cérebro, melhorando a resiliência sistêmica do indivíduo.",
+                exercicios: "A indicação recai sobre práticas somáticas de reconexão mente-corpo e exercícios de endurance aeróbica de ritmo constante (caminhada rápida na natureza, natação ou remo). Exercícios puramente repetitivos e cíclicos auxiliam o cérebro no trabalho de informações somatossensoriais travadas pelo trauma. Modalidades como Pilates e alongamento postural profundo ajudam a liberar a tensão muscular crônica retida pelo estado de hipervigilância, auxiliando o corpo a emitir sinais biofeedbacks de segurança para o sistema nervoso central.",
+                habitos: "Estabelecimento de rotinas de aterramento (grounding) para regressar ao momento presente durante crises de lembrança intrusiva."
+            },
+            tea: {
+                title: "Transtorno do Espectro Autista (TEA)",
+                short: "Variação do neurodesenvolvimento com nuances na socialização e padrões de interesse.",
+                desc: "Variação complexa no neurodesenvolvimento que altera as dinâmicas de processamento sensorial, comunicação interativa e interesse temático.",
+                sintomas: ["Modulações no contato visual direto e expressão facial", "Desafios na leitura de convenções sociais e piadas implícitas", "Hipersensibilidade ou hiporresponsividade sensorial a sons e luzes", "Necessidade estrita de rotinas fixas e previsibilidade do ambiente", "Interesses focados profundos e especializados em áreas específicas", "Estereotipias motoras repetitivas utilizadas para autorregulação"],
+                tratamento: "Acompanhamento multidisciplinar integrando terapia ocupacional de integração sensorial, fonoaudiologia e suporte comportamental.",
+                alimentação: "A abordagem nutricional no TEA exige alta personalização devido à frequente hipersensibilidade ou seletividade sensorial alimentar (aversão a certas texturas, cores ou odores). Deve-se introduzir novos nutrientes de forma gradual, sem coerção, focando em preparações modificadas. Clinicamente, prioriza-se a saúde do trato gastrointestinal devido à alta incidência de disbiose no espectro. Alimentos ricos em fibras solúveis, zinco, vitamina D e ácidos graxos essenciais devem ser estimulados para apoiar a integridade da barreira intestinal e mitigar processos inflamatórios sistêmicos.",
+                exercicios: "Esportes e atividades físicas individuais, previsíveis e com padrões de movimentos lineares e repetitivos são altamente recomendados. Destacam-se a natação, o ciclismo e a esteira guiada. Essas atividades oferecem excelente gasto energético, auxiliam na coordenação motora ampla e reduzem significativamente os comportamentos estereotipados desregulados por meio do cansaço físico saudável. Além disso, evitam a sobrecarga sensorial e o estresse imprevisível típicos de esportes coletivos de contato dinâmico.",
+                habitos: "Uso de murais ou agendas visuais para organização de rotinas e previsão antecipada de transições de atividades."
+            },
+            depressao: {
+                title: "Depressão (Transtorno Depressivo Maior)",
+                short: "Redução persistente do humor acompanhada de perda profunda de interesse e anedonia.",
+                desc: "Distúrbio que promove uma profunda lentificação das funções psíquicas, apatia generalizada e desânimo persistente, impactando as esferas sociais e o rendimento escolar.",
+                sintomas: ["Humor deprimido ou tristeza profunda na maior parte do dia", "Anedonia total (perda do prazer em atividades antes apreciadas)", "Alterações acentuadas no padrão de sono e peso corporal", "Sentimentos desproporcionais de culpa, inutilidade e fracasso", "Lentidão psicomotora ou agitação física sem finalidade", "Pensamentos melancólicos recorrentes e falta de energia vital"],
+                tratamento: "Intervenção combinada de psicoterapia de suporte profundo e psicofármacos reguladores monoaminérgicos prescritos.",
+                alimentação: "Adoção rigorosa de um padrão dietético do tipo Mediterrâneo, focado na alta densidade de nutrientes neuroprotetores. Deve-se garantir aportes elevados de gorduras monoinsaturadas (azeite de oliva extravirgem) e poli-insaturadas (ômega-3 de peixes de águas profundas), que preservam o volume do hipocampo. Alimentos ricos em folato e vitamina B12 (vegetais verde-escuros e vísceras) são indispensáveis para garantir os processos de metilação celular essenciais para a síntese de monoaminas. Deve-se abolir alimentos ultraprocessados e refinados, associados ao agravamento de estados inflatórios cerebrais.",
+                exercicios: "A atividade física funciona como um potente modulador sináptico na depressão. Prescreve-se o treinamento concorrente (combinação de exercícios aeróbicos e treinamento resistido de força) de intensidade moderada a alta, realizado de preferência ao ar livre com exposição direta à luz solar matinal. Esse estímulo físico induz a neurogênese no giro denteado através da elevação expressiva dos níveis de BDNF, potencializa as vias dopaminérgicas e serotoninérgicas corticais e melhora a autopercepção de autoeficácia e vitalidade global do paciente.",
+                habitos: "Quebra ativa do isolamento por meio de pequenos contatos comunitários seguros e fragmentação de deveres complexos em microetapas."
+            },
+            tdah: {
+                title: "Transtorno do Déficit de Atenção com Hiperatividade",
+                short: "Dificuldade na regulação da atenção, controle de impulsos e nível de atividade motora.",
+                desc: "Condição ligada ao desenvolvimento das funções executivas do cérebro, dificultando a gestão do tempo, organização física e retenção sustentada de atenção.",
+                sintomas: ["Erros frequentes por desatenção a detalhes em tarefas", "Extrema dificuldade de reter o foco em textos longos", "Procrastinação crônica de atividades que demandam espaço mental", "Inquietação motora corporal contínua ou batimento de pés e mãos", "Impulsividade verbal acentuada e intromissão em diálogos", "Esquecimento constante de objetos, compromissos e prazos fixados"],
+                tratamento: "Abordagem psicoeducacional, treinamento de rotinas executivas e uso de estimulantes dopaminérgicos regulados.",
+                alimentação: "Estratégias nutricionais focam no fornecimento contínuo de precursores de dopamina e na estabilização da glicemia. Recomenda-se o consumo de proteínas de alto valor biológico logo nas primeiras refeições do dia (ovos, laticínios magros, carnes), disponibilizando tirosina para a síntese de catecolaminas. É imperativo eliminar açúcares refinados, corantes artificiais e aditivos químicos industriais, os quais induzem picos seguidos de quedas abruptas na glicose sanguínea, desregulando o foco e exacerbando quadros de hiperatividade psicomotora e impulsividade comportamental.",
+                exercicios: "Indica-se a inserção em modalidades esportivas de alta complexidade tática, espacial e de coordenação motora fina (como basquetebol, futebol de salão, tênis de mesa, ginástica artística ou artes marciais). Atividades que demandam planejamento motor sequencial imediato ativam intensamente o córtex pré-frontal e os gânglios da base. Isso promove um aumento agudo e sustentado na disponibilidade sináptica de dopamina e noradrenalina, resultando em uma melhora temporária, mas clinicamente relevante, da capacidade de atenção e controle inibitório pós-treino.",
+                habitos: "Uso sistemático de ferramentas táteis ou visuais de planejamento (quadros, alarmes), associado ao método Pomodoro de estudo fracionado."
+            },
+            alimentares: {
+                title: "Transtornos Alimentares (Anorexia e Bulimia)",
+                short: "Comportamentos disfuncionais severos em relação à alimentação e distorção de autoimagem.",
+                desc: "Quadros psiquiátricos graves pautados em distorções profundas da percepção do esquema corporal e condutas destrutivas com a alimentação.",
+                sintomas: ["Restrição calórica extrema e jejuns deliberados perigosos", "Episódios de compulsão alimentar massiva seguidos de purgação", "Uso dissimulado e perigoso de laxantes e substâncias diuréticas", "Distorção delirante e severa da autoimagem e dimensões físicas", "Medo pânico e irracional de flutuações de peso corporal", "Isolamento de refeições e pesagens corporais obsessivas diárias"],
+                tratamento: "Abordagem multiprofissional obrigatória integrando psicólogos, psiquiatras e nutricionistas comportamentais.",
+                alimentação: "O tratamento dispensa abordagens prescritivas tradicionais ou contagem calórica, focando na reabilitação nutricional de vertente estritamente comportamental. O objetivo central é desmistificar e neutralizar o valor moral atribuído aos alimentos (divisão entre permitidos e proibidos). Atua-se na recuperação biológica dos sinais de fome e saciedade através de uma alimentação fracionada e regular, visando a recuperação ponderal progressiva e segura, a cicatrização da mucosa gástrica e a reversão de quadros graves de desnutrição celular crônica e disbiose severa.",
+                exercicios: "A prática de exercícios físicos deve ser inteiramente suspensa ou rigidamente restringida durante as fases agudas do transtorno, especialmente em estados críticos de desnutrição ou comportamento purgativo ativo. Na fase de manutenção e com liberação médica, recomendam-se atividades corporais de baixa intensidade e viés puramente recreativo ou reconstrutivo, a exemplo de alongamentos guiados, dança expressiva ou caminhadas curtas. O foco deve ser direcionado exclusivamente para a reconciliação com o corpo e bem-estar, desvinculando o exercício do papel de queima calórica compulsiva.",
+                habitos: "Eliminação do hábito de pesagens corporais diárias e blindagem rigorosa contra perfis digitais que promovam dietas restritivas extremas."
+            },
+            borderline: {
+                title: "Transtorno de Personalidade Borderline",
+                short: "Padrão de extrema instabilidade nos afetos, relacionamentos e impulsividade.",
+                desc: "Caracteriza-se por uma profunda instabilidade na regulação das emoções, autoimagem fragilizada e relações interpessoais marcadas por extremos afetivos.",
+                sintomas: ["Esforços desesperados e extremos para evitar o abandono", "Relações interpessoais intensas e instáveis (ame ou odeie)", "Perturbação persistente e crônica da identidade pessoal", "Impulsividade autodestrutiva em gastos, substâncias ou direção", "Sentimentos profundos e paralisantes de vazio interno", "Reatividade e oscilação de humor drástica durando poucas horas"],
+                tratamento: "Acompanhamento baseado na Terapia Comportamental Dialética (DBT) focado na aquisição de tolerância ao mal-estar.",
+                alimentação: "A intervenção nutricional visa amortecer o estresse fisiológico decorrente das intensas oscilações emocionais e picos de cortisol. Recomenda-se um padrão alimentar focado na estabilidade glicêmica contínua, utilizando carboidratos de digestão lenta combinados com fibras vegetais e proteínas magras em todas as refeições. Alimentos ricos em magnésio, potássio e vitaminas antioxidantes devem ser estimulados para atuar na proteção celular contra os insultos oxidativos causados pelas frequentes respostas fisiológicas agudas de estresse e instabilidade autonômica.",
+                exercicios: "Prescrevem-se modalidades físicas que combinem foco mental concentrado, controle do centro de gravidade e esforço físico moderado, tais como Pilates solo, calistenia básica estruturada ou treinamento funcional focado em equilíbrio. Essas práticas exigem foco total na execução dos movimentos e na regulação consciente da respiração, funcionando como técnicas eficientes de ancoragem somática (grounding). O treinamento de força regular também auxilia na regulação dos neurotransmissores e no fortalecimento da autoimagem e resiliência pessoal.",
+                habitos: "Formulação prévia de cartões de enfrentamento para crises emocionais e estruturação de redes de apoio validadas."
+            },
+            esquizofrenia: {
+                title: "Esquizofrenia",
+                short: "Condição complexa caracterizada por distorções na percepção da realidade e pensamentos.",
+                desc: "Distúrbio psicótico crônico que desestrutura os processos de pensamento, percepção e cognição, demandando suporte contínuo de inserção social.",
+                sintomas: ["Delírios estruturados e convicções falsas inabaláveis", "Alucinações sensoriais (frequentemente auditivas e visuais)", "Discurso fragmentado, desorganizado ou sem nexo aparente", "Comportamento motor amplamente bizarro ou catatônico", "Embotamento afetivo e perda marcante de iniciativa de vida", "Retraimento social severo com quebra de vínculos cotidianos"],
+                tratamento: "Tratamento farmacológico ininterrupto com antipsicóticos aliado à reabilitação psicossocial e familiar.",
+                alimentação: "O planejamento nutricional na esquizofrenia possui papel crucial no manejo de comorbidades metabólicas, visto que os medicamentos antipsicóticos de segunda geração induzem com frequência o ganho de peso e o aumento do risco cardiovascular. É mandatória a restrição severa de gorduras trans, sódio e carboidratos simples. Deve-se priorizar uma dieta hiperprotéica e rica em ácidos graxos ômega-3 de cadeia longa (EPA/DHA), fundamentais para dar suporte à integridade estrutural das membranas lipídicas celulares do sistema nervoso central e modular vias de neurotransmissão periféricas.",
+                exercicios: "Indica-se a inserção em programas estruturados e supervisionados de exercícios físicos de intensidade leve a moderada, integrando caminhadas em esteiras com treinos básicos de musculação em circuitos simplificados. A prática regular combate diretamente os sintomas negativos da condição (como a apatia profunda, a anedonia e o retraimento social), otimiza o condicionamento cardiovascular afetado pela medicação, melhora o perfil lipídico do paciente e estimula funções executivas cognitivas básicas de coordenação e orientação.",
+                habitos: "Manutenção de uma rotina de atividades previsível e estruturada, evitando ambientes de alta carga de estresse ou confrontos."
+            },
+            burnout: {
+                title: "Síndrome de Burnout (Esgotamento Escolar)",
+                short: "Exaustão física e mental crônica ligada diretamente a contextos de sobrecarga de demandas.",
+                desc: "Processo cumulativo de estresse nocivo atrelado à sobrecarga crônica de atividades intelectuais e pressões severas por rendimento acadêmico.",
+                sintomas: ["Sensação de esgotamento e exaustão mental crônica diária", "Distanciamento mental frio ou negativo frente a deveres escolares", "Sentimento de cinismo, apatia e desesperança com o futuro", "Redução drástica do rendimento, memória e foco operacional", "Dores de cabeça tensionais e distúrbios digestivos constantes", "Irritabilidade severa crônica direcionada a colegas e mentores"],
+                tratamento: "Psicoterapia focada em gerenciamento de estresse, reestruturação de limites pessoais e pausas de repouso.",
+                alimentação: "A nutrição deve ter foco total na recuperação do esgotamento metabólico das glândulas suprarrenais decorrente do estresse crônico crônico. É indispensável o aporte massivo de vitamina C (presente em frutas cítricas frescas, acerola, goiaba), complexo B e magnésio, nutrientes exauridos durante longos períodos de estresse sistêmico. Deve-se banhar e eliminar completamente o consumo de cafeína, taurina e outras bebidas estimulantes artificiais, substâncias que mascaram a exaustão central e aceleram o colapso energético celular das mitocôndrias.",
+                exercicios: "A prescrição deve focar exclusivamente em exercícios de caráter puramente regenerativo, relaxante e desprovido de qualquer tipo de métrica de desempenho, metas de queima calórica ou pressão competitiva. Recomenda-se a realização de caminhadas leves e contemplativas em ambientes arborizados ou parques, sessões de alongamento estático passivo, hidroginástica recreativa ou natação leve. O objetivo fisiológico exclusivo é oxigenar os tecidos, reduzir os níveis circulantes de cortisol livre e estimular a liberação de endorfinas sem ativar as vias adrenérgicas de estresse.",
+                habitos: "Delimitação inflexível entre momentos dedicados ao estudo e janelas de lazer analógico, exercendo o direito ao descanso desconectado."
+            },
+            panico: {
+                title: "Transtorno de Pânico",
+                short: "Crises abruptas, espontâneas e recorrentes de terror e ansiedade extrema sem causa aparente.",
+                desc: "Condição caracterizada por ataques inesperados de pânico agudo que geram uma resposta neurovegetativa avassaladora de luta ou fuga.",
+                sintomas: ["Palpitações cardíacas severas e dores no peito", "Sudorese intensa, tremores e calafrios abruptos", "Sensação asfixiante de sufocamento ou falta de ar", "Náuseas intensas ou dores gastrointestinais súbitas", "Medo paralisante de enlouquecer ou perder o controle", "Pânico iminente e recorrente de morte biológica"],
+                tratamento: "Terapia Cognitivo-Comportamental focada em dessensibilização de sintomas somáticos aliada a inibidores seletivos.",
+                alimentação: "Exige a retirada total de compostos estimulantes do sistema nervoso (café, guaraná, refrigerantes à base de cola). Aporte rico em magnésio e ômega-3 para mitigar as oscilações abruptas adrenérgicas.",
+                exercicios: "Exercícios aeróbicos leves e monitorados (caminhada rápida estável), evitando picos cardiorrespiratórios extremos que possam mimetizar ou disparar a sensação física de uma crise de pânico.",
+                habitos: "Treinamento diário focado em respiração diafragmática profunda e técnicas de ancoragem sensorial imediata."
+            },
+            tod: {
+                title: "Transtorno Opositor Desafiador (TOD)",
+                short: "Padrão crônico de humor raivoso, comportamento hostil e desafiador contra autoridades.",
+                desc: "Distúrbio comportamental infanto-juvenil persistente que desestrutura e sabota a convivência democrática no âmbito escolar e familiar.",
+                sintomas: ["Perda frequente do controle emocional e paciência", "Discussões agressivas com professores e gestores escolares", "Desafio ativo deliberado a regras institucionais claras", "Perturbação consciente de colegas de classe por pirraça", "Dificuldade intransigente em assumir a culpa pelos próprios erros", "Comportamentos de caráter rancoroso ou vindicativo recorrentes"],
+                tratamento: "Psicoterapia comportamental individual aliada a treinamento de manejo parental e mediação pedagógica.",
+                alimentação: "Manutenção da estabilidade glicêmica por meio de refeições regulares de baixo índice glicêmico (fibras, grãos integrais), contendo aportes estáveis de triptofano e ferro para reduzir a agressividade de rebote.",
+                exercicios: "Artes marciais tradicionais estruturadas (Judô, Caratê, Jiu-Jitsu), que exigem rígido cumprimento de códigos éticos, subordinação voluntária a regras institucionais e descompressão controlada de energia agressiva.",
+                habitos: "Uso de sistemas previsíveis de regras visuais claras e práticas baseadas na Comunicação Não-Violenta."
+            },
+            dismorfia: {
+                title: "Transtorno Dismórfico Corporal (TDC)",
+                short: "Preocupação obsessiva por falhas e defeitos imaginários na estrutura física ou aparência.",
+                desc: "Obsessão incapacitante com pequenas ou inexistentes assimetrias corporais, gerando rituais exaustivos de camuflagem e sofrimento mental agudo.",
+                sintomas: ["Verificação ou fuga obsessiva de superfícies espelhadas", "Comparações estéticas crônicas com o visual de terceiros", "Uso excessivo de vestimentas pesadas para esconder o corpo", "Busca perigosa e incessante por procedimentos estéticos invasivos", "Sentimento devastador de feiura e inadequação cívica", "Isolamento de convívios sociais gerado por vergonha física"],
+                tratamento: "Terapia Cognitivo-Comportamental com foco em prevenção de respostas e flexibilização de filtros atencionais.",
+                alimentação: "Nutrição voltada ao equilíbrio dos sistemas centrais de serotonina. Enfoque absoluto em desvincular a comida de rituais obsessivos de controle ou modificação de contornos corporais.",
+                exercicios: "Treinamentos focados no ganho de aptidão funcional e resistência interna (corrida rítmica, natação), bloqueando exercícios em ambientes saturados por espelhos que realimentem o circuito atencional fóbico.",
+                habitos: "Restrição severa do uso de redes sociais estritamente visuais e suspensão de rituais diários de checagem física."
+            },
+            acumulacao: {
+                title: "Transtorno de Acumulação",
+                short: "Dificuldade severa em descartar ou se desapegar de pertences obsoletos sem valor real.",
+                desc: "Comportamento crônico que gera acúmulo massivo de objetos descartáveis, obstruindo zonas habitacionais e pondo em risco a integridade física.",
+                sintomas: ["Sofrimento psicológico agudo ao tentar descartar entulhos", "Acúmulo desordenado de jornais, embalagens ou papéis sem uso", "Zonas comuns residenciais intransitáveis devido ao volume", "Prejuízos higiênicos crônicos e riscos estruturais de acidentes", "Resistência hostil a intervenções de limpeza de terceiros", "Perda crônica de socialização em decorrência da vergonha doméstica"],
+                tratamento: "Abordagem com terapia focada em tomada de decisões executivas, categorização e desapego material.",
+                alimentação: "Suporte nutricional amplo com ênfase em ácidos graxos e antioxidantes para fortificar as conexões do córtex frontal, impulsionando os processos cognitivos de discernimento estruturado.",
+                exercicios: "Treinamentos funcionais dinâmicos em circuitos complexos que exijam locomoção espacial coordenada e decisões instantâneas de rotas, estimulando a plasticidade pré-frontal do cérebro.",
+                habitos: "Regra inflexível de descarte imediato (comprou um item, joga outro fora) e organização programada de gavetas."
+            },
+            narcisista: {
+                title: "Transtorno de Personalidade Narcisista",
+                short: "Padrão de grandiosidade, necessidade crônica de admiração e carência de empatia.",
+                desc: "Estrutura inflexível pautada em autoimagem inflada e fantasias de sucesso ilimitado, ocultando extrema fragilidade diante de críticas existenciais.",
+                sintomas: ["Sensação delirante de superioridade intelectual ou social", "Fantasias obsessivas com sucesso absoluto, beleza ou poder", "Exigência irredutível de privilégios e tratamentos especiais", "Busca predatória por adulação e aplausos contínuos", "Uso instrumentalizado das relações cívicas para ganho pessoal", "Incapacidade crônica de validar ou sentir empatia pelo sofrimento alheio"],
+                tratamento: "Psicoterapia focada em esquemas ou terapia dinâmica de longo prazo para flexibilização de traços egóicos.",
+                alimentação: "Padrão nutricional anti-inflamatório holístico (dieta mediterrânea rica em micronutrientes) para resguardar a homeostase cerebral global, evitando picos de estresse celular associados a frustrações.",
+                exercicios: "Esportes e jogos puramente coletivos e cooperativos, nos quais o sucesso final dependa do desempenho do grupo, compelindo o indivíduo a exercitar a subordinação ao coletivo.",
+                habitos: "Exercícios diários de escuta ativa sem interrupções e engajamento em atividades comunitárias altruístas voluntárias."
+            },
+            tei: {
+                title: "Transtorno Explosivo Intermitente (TEI)",
+                short: "Ataques repentinos e incontroláveis de fúria e agressão desproporcionais ao fato.",
+                desc: "Falha dramática no controle de impulsos agressivos, disparando agressões cívicas ou físicas por contrariedades ordinárias do dia a dia.",
+                sintomas: ["Explosões de raiva imprevisíveis e sem premeditação", "Agressões verbais brutais e ameaças desmedidas em discussões", "Destruição intencional de objetos ou quebra de patrimônio", "Agressões físicas impulsivas contra pessoas ou animais", "Sensação imediata de vazão catártica seguida por culpa profunda", "Reatividades severas injustificadas diante de estímulos pequenos"],
+                tratamento: "Terapia Cognitivo-Comportamental de manejo da impulsividade somada a moduladores clínicos estabilizadores.",
+                alimentação: "Prevenção radical de quedas hipoglicêmicas por meio de lanches proteicos fracionados. Aporte denso de ômega-3 para atenuar a sinalização hiperreativa das vias neurais da agressividade.",
+                exercicios: "Treinos explosivos direcionados a superfícies neutras (saco de pancadas, sprints atléticos), combinados obrigatoriamente com técnicas de desaceleração muscular imediata pós-esforço.",
+                habitos: "Uso consciente de pausas de distanciamento físico ('time-out') ao notar os primeiros sinais corporais de calor ou tensão."
+            },
+            insonia: {
+                title: "Transtorno de Insônia Crônica",
+                short: "Dificuldade incapacitante de iniciar ou manter o sono, gerando prejuízos diurnos.",
+                desc: "Privação de sono quantitativa ou qualitativa consolidada, ocorrendo de forma recorrente por longos períodos mensais.",
+                sintomas: ["Demora severa para iniciar o sono após deitar-se", "Despertares múltiplos na madrugada com incapacidade de retorno", "Acordar terminal antecipado com fadiga muscular severa", "Letargia intelectual, sonolência e desatenção nas aulas escolares", "Cefaleias tensionais recorrentes no período matutino", "Instabilidade emocional crônica induzida pelo déficit restaurador"],
+                tratamento: "Terapia Cognitivo-Comportamental específica para Insônia (TCC-I), padrão-ouro na medicina do sono.",
+                alimentação: "Corte radical de qualquer fonte de cafeína após as 14h. Ingestão noturna de indutores biológicos de melatonina e GABA (kiwi, banana, aveia, chás de camomila ou melissa).",
+                exercicios: "Atividades físicas de carga moderada realizadas no espectro matinal ou vespertino (até 4h antes de deitar), ajustando o ritmo circadiano térmico e induzindo o relaxamento noturno adequado.",
+                habitos: "Higiene do sono cirúrgica: banimento de telas azuis na cama, ausência total de iluminação e horários fixos de despertar."
+            },
+            despersonalizacao: {
+                title: "Transtorno de Despersonalização / Desrealização",
+                short: "Experiência persistente de distanciamento ou estranheza do próprio corpo ou do mundo.",
+                desc: "Estado dissociativo crônico em que o indivíduo percebe-se de fora da própria mente ou enxerga o ecossistema externo como um cenário artificial.",
+                sintomas: ["Sensação contínua de operar em modo robótico ou automático", "Percepção de distanciamento anatômico dos próprios membros", "Visualização do ambiente externo como plano, sem vida ou falso", "Distorções na percepção espacial e volumétrica de objetos", "Sensação angustiante de amortecimento ou anestesia emocional", "Manutenção lúcida da realidade (sabe que as distorções são sensações)"],
+                tratamento: "Psicoterapia psicodinâmica focada no reprocessamento do estresse traumático subjacente e controle de ansiedade.",
+                alimentação: "Alimentação estabilizadora do sistema nervoso central, com aportes corretivos de vitaminas do complexo B e ferro para prevenir disfunções neuroquímicas associadas à estafa.",
+                exercicios: "Práticas físicas de impacto somatossensorial robusto e consciente (musculação contra resistência pesada, natação em águas frias, lutas de contato), forçando o cérebro a se reancorar na realidade física do corpo.",
+                habitos: "Uso intensivo de ferramentas estruturadas de rastreamento sensorial (técnicas de toque, texturas e foco no aqui e agora)."
+            }
+        };
+
+        function initWelcomeModal() {
+            const randomIndex = Math.floor(Math.random() * phrases.length);
+            document.getElementById('welcomePhrase').innerText = phrases[randomIndex];
+            
+            setTimeout(() => {
+                document.getElementById('welcomeOverlay').classList.add('active');
+            }, 300);
+        }
+
+        function closeWelcomeModal() {
+            document.getElementById('welcomeOverlay').classList.remove('active');
+        }
+
+        function renderDisorders() {
+            const container = document.getElementById('disordersGrid');
+            container.innerHTML = '';
+            
+            for (const key in dataset) {
+                const item = dataset[key];
+                const card = `
+                    <div class="fluid-card" data-title="${item.title.toLowerCase()}" data-short="${item.short.toLowerCase()}">
+                        <div>
+                            <div class="card-meta-tag">Mapeamento Clínico</div>
+                            <h3>${item.title}</h3>
+                            <p>${item.short}</p>
+                        </div>
+                        <button class="btn-fluid" onclick="openDetails('${key}')">Explorar Práticas</button>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', card);
+            }
+        }
+
+        function filterDisorders() {
+            const query = document.getElementById('searchBar').value.toLowerCase();
+            const cards = document.querySelectorAll('.fluid-card');
+            
+            cards.forEach(card => {
+                const title = card.getAttribute('data-title');
+                const short = card.getAttribute('data-short');
+                if (title.includes(query) || short.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function openDetails(key) {
+            const item = dataset[key];
+            if (!item) return;
+
+            document.getElementById('int-title').innerText = item.title;
+            document.getElementById('int-desc').innerText = item.desc;
+            document.getElementById('int-alimentacao-text').innerText = item.alimentação || "Dados em fase de catalogação científica.";
+            document.getElementById('int-exercicios-text').innerText = item.exercicios || "Dados em fase de catalogação científica.";
+            document.getElementById('int-habitos-text').innerText = item.habitos || "Dados em fase de catalogação científica.";
+            document.getElementById('int-tratamento-text').innerText = item.tratamento || "Abordagem terapêutica em análise.";
+
+            const list = document.getElementById('int-sintomas-list');
+            list.innerHTML = '';
+            item.sintomas.forEach(s => {
+                list.insertAdjacentHTML('beforeend', `<li style="margin-bottom: 8px;">${s}</li>`);
+            });
+
+            document.querySelectorAll('.tab-trigger').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content-pane').forEach(p => p.classList.remove('active'));
+            document.querySelector('.tab-trigger').classList.add('active');
+            document.getElementById('tab-sintomas').classList.add('active');
+
+            document.getElementById('layer-home').classList.remove('active');
+            document.getElementById('layer-internal').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchTab(event, tabId) {
+            document.querySelectorAll('.tab-trigger').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content-pane').forEach(p => p.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        function navigateHome() {
+            document.getElementById('layer-internal').classList.remove('active');
+            document.getElementById('layer-home').classList.add('active');
+            setTimeout(animateBars, 200);
+        }
+
+        function animateBars() {
+            const fills = document.querySelectorAll('.fluid-bar-fill');
+            fills.forEach(fill => {
+                const targetWidth = fill.getAttribute('data-width');
+                fill.style.width = targetWidth;
+            });
+        }
+
+        window.onload = function() {
+            initWelcomeModal();
+            renderDisorders();
+            setTimeout(animateBars, 500);
+        };
+    </script>
+</body>
+</html>
